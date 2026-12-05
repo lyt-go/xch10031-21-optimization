@@ -17,6 +17,7 @@ from app.services.weather_station import WeatherStationService
 from app.services.burn_area import BurnAreaService
 from app.services.rehab_plan import RehabPlanService
 from app.services.propaganda_camp import PropagandaCampService
+from app.services.propaganda_delivery import PropagandaDeliveryService
 from app.services.violate_record import ViolateRecordService
 from app.services.volunteer_team import VolunteerTeamService
 from app.services.fund_expend import FundExpendService
@@ -37,6 +38,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "burn_area": BurnAreaService(),
     "rehab_plan": RehabPlanService(),
     "propaganda_camp": PropagandaCampService(),
+    "propaganda_delivery": PropagandaDeliveryService(),
     "violate_record": ViolateRecordService(),
     "volunteer_team": VolunteerTeamService(),
     "fund_expend": FundExpendService(),

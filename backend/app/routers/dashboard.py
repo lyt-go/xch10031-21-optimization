@@ -26,13 +26,14 @@ MODULE_LABELS = {
     "violate_record": "违规记录",
     "volunteer_team": "志愿者队伍",
     "propaganda_camp": "宣传行动",
+    "propaganda_delivery": "宣传送达",
 }
 
 # 跨模块数据链路定义
 LINK_CHAINS = {
     "监测链路": {
-        "desc": "气象站采集数据 → 火险等级评估 → 禁火令发布",
-        "steps": ["weather_station", "fire_risk", "fireban_issue"],
+        "desc": "气象站采集数据 → 火险等级评估 → 禁火令发布 → 宣传送达",
+        "steps": ["weather_station", "fire_risk", "fireban_issue", "propaganda_delivery"],
     },
     "发现链路": {
         "desc": "瞭望塔登记 → 值守记录 → 火情报告",

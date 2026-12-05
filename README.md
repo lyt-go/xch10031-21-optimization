@@ -65,6 +65,7 @@ npm run dev
 | 过火评估 | `burn_area` | 评估档案 | 关联火情、过火面积、林木损失 |
 | 灾后恢复 | `rehab_plan` | 恢复方案 | 关联火情、恢复区域、恢复措施 |
 | 宣传行动 | `propaganda_camp` | 宣传活动 | 活动主题、宣传方式、覆盖村组 |
+| 宣传送达 | `propaganda_delivery` | 送达单 | 村组、令号、版本、执行人、原件状态 |
 | 违规记录 | `violate_record` | 查处档案 | 违规行为、违规地点、违规人员 |
 | 志愿者队伍 | `volunteer_team` | 志愿档案 | 队伍名称、负责人、队伍人数 |
 | 经费支出 | `fund_expend` | 经费台账 | 支出项目、资金来源、预算金额 |
@@ -74,4 +75,8 @@ npm run dev
 - 全部模块共享`frontend/src/views/WorkbenchView.vue|tsx`和一套资源路由。
 - 各模块的校验和状态流转位于对应的服务文件中。
 - 列表接口统一返回 `{ items, total, page, size }`，动作接口统一返回 `{ ok, message }`。
+- 宣传送达按「村组 + 令号版本」定位待送任务，同村组同版本只允许一张在途单；
+  旧令撤回通知不进待送结果，旧纸件交回/补报单独留痕，不并入新令有效送达。
+- 禁火令「换发」动作使旧令立即失效，并通过 `/api/propaganda-delivery/scope/<令号>`
+  把新的覆盖村组与生效区间交给宣传行动。
 - 状态流转只允许在 `app/services` 里改，路由层不做业务判断。

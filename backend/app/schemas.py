@@ -19,6 +19,8 @@ class ActionResult(BaseModel):
     ok: bool
     message: str
     entry: dict[str, Any] | None = None
+    # 续派核对通过但已有在途单时，提示调用方不必再签发第二次。
+    duplicate: bool = False
 
 
 class EntryPayload(BaseModel):
@@ -29,3 +31,5 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 动作需要携带的表单值（如换发令号、指派执行人、签收日期）。
+    values: dict[str, Any] = Field(default_factory=dict)
